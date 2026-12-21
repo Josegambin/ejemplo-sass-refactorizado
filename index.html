@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explora Sports · Proyecto Sass</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="contenedor">
+    <h1>Explora Sports</h1>
+    <div class="controles-tema">
+      <button type="button" id="cambiar-tema" class="selector-tema" aria-pressed="false">Activar modo nocturno</button>
+    </div>
+    <section class="explorador" aria-labelledby="titulo-explorador">
+      <h2 id="titulo-explorador">Explora nuestros deportes</h2>
+      <p>Elige una categoría y descubre qué actividades encajan contigo.</p>
+      <div class="filtros" role="group" aria-label="Filtrar deportes por categoría">
+        <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro filtro-equipo" data-filtro="equipo" aria-pressed="false">Equipo</button>
+        <button type="button" class="filtro filtro-acuaticos" data-filtro="acuaticos" aria-pressed="false">Acuáticos</button>
+        <button type="button" class="filtro filtro-individuales" data-filtro="individuales" aria-pressed="false">Individuales</button>
+      </div>
+      <p id="contador-resultados" class="contador-resultados" role="status" aria-live="polite">3 de 3 deportes</p>
+    </section>
+    <section class="tarjetas" aria-label="Actividades deportivas">
+      <article class="tarjeta" data-categoria="equipo">
+        <h2>Baloncesto</h2>
+        <p>Aprende y mejora tus habilidades jugando al baloncesto.</p>
+        <a href="#" class="boton-naranja">Ver actividad</a>
+      </article>
+      <article class="tarjeta" data-categoria="acuaticos">
+        <h2>Natación</h2>
+        <p>Disfruta de la natación y mejora tu resistencia física.</p>
+        <a href="#" class="boton-verde">Ver actividad</a>
+      </article>
+      <article class="tarjeta" data-categoria="individuales">
+        <h2>Atletismo</h2>
+        <p>Entrena tu velocidad y resistencia con actividades de atletismo.</p>
+        <a href="#" class="boton-azul">Ver actividad</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

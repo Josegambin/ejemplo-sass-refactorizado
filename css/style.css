@@ -1,0 +1,231 @@
+:root {
+  --navy: #10243E;
+  --orange: #E8590C;
+  --green: #2FA84F;
+  --surface: #F4F6F8;
+  --white: #FFFFFF;
+  --text: #243247;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.contenedor {
+  max-width: 68.75rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+h1 {
+  color: var(--navy);
+  text-align: center;
+}
+
+body.tema-nocturno {
+  --navy: #EAF2FF;
+  --orange: #FFB074;
+  --green: #72D99A;
+  --surface: #101827;
+  --white: #1D2A3D;
+  --text: #E5EAF2;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.25rem;
+}
+@media (min-width: 780px) {
+  .tarjetas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tarjeta {
+  background-color: var(--white);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  border: 2px solid var(--orange);
+  text-align: center;
+}
+.tarjeta h2 {
+  color: var(--navy);
+}
+.tarjeta p {
+  line-height: 1.5;
+}
+.tarjeta:hover {
+  border-color: var(--green);
+}
+
+.boton-naranja {
+  display: inline-block;
+  background-color: #B8450A;
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+.boton-naranja:hover {
+  background-color: #10243E;
+}
+.boton-naranja:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 0.1875rem;
+}
+
+.boton-verde {
+  display: inline-block;
+  background-color: #207A39;
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+.boton-verde:hover {
+  background-color: #10243E;
+}
+.boton-verde:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 0.1875rem;
+}
+
+.boton-azul {
+  display: inline-block;
+  background-color: #10243E;
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+.boton-azul:hover {
+  background-color: #B8450A;
+}
+.boton-azul:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 0.1875rem;
+}
+
+.controles-tema {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.selector-tema {
+  cursor: pointer;
+  font: inherit;
+  font-weight: bold;
+  border: 2px solid var(--orange);
+  border-radius: 0.5rem;
+  background-color: var(--white);
+  color: var(--text);
+  padding: 0.75rem 1.25rem;
+}
+.selector-tema:hover {
+  border-color: var(--green);
+}
+.selector-tema:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 0.1875rem;
+}
+
+.explorador {
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+.explorador h2 {
+  color: var(--navy);
+  margin-bottom: 0.375rem;
+}
+.explorador p {
+  line-height: 1.5;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin: 1rem 0;
+}
+
+.filtro {
+  cursor: pointer;
+  font: inherit;
+  font-weight: bold;
+  border: 2px solid var(--orange);
+  border-radius: 0.5rem;
+  background-color: var(--white);
+  color: var(--text);
+  padding: 0.6875rem 1rem;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.filtro:hover {
+  transform: translateY(-0.125rem);
+}
+.filtro:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 0.1875rem;
+}
+.filtro[aria-pressed=true] {
+  box-shadow: 0 0 0 2px var(--green);
+}
+
+.filtro-equipo[aria-pressed=true] {
+  background-color: #B8450A;
+  color: #FFFFFF;
+  border-color: #B8450A;
+}
+
+.filtro-acuaticos[aria-pressed=true] {
+  background-color: #207A39;
+  color: #FFFFFF;
+  border-color: #207A39;
+}
+
+.filtro-individuales[aria-pressed=true] {
+  background-color: #10243E;
+  color: #FFFFFF;
+  border-color: #10243E;
+}
+
+.contador-resultados {
+  font-weight: bold;
+  color: var(--text);
+}
+
+.tarjeta[hidden] {
+  display: none;
+}
+
+.tarjeta {
+  animation: aparecer 280ms ease both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta {
+    animation: none;
+  }
+  .filtro {
+    transition: none;
+  }
+}

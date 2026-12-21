@@ -1,0 +1,21 @@
+@use '../abstracts' as estilos;
+@use 'sass:map'; // SESIÓN 4 · APARTADO 2.2
+
+// SESIÓN 4 · APARTADO 2.2: @each genera las clases
+// .boton-naranja, .boton-verde y .boton-azul sin cambiar index.html.
+@each $nombre, $datos in estilos.$variantes-botones {
+  .boton-#{$nombre} {
+    @include estilos.estilo-boton(
+      map.get($datos, 'fondo'),
+      map.get($datos, 'hover')
+    );
+    @include estilos.focus-ring();
+
+    // SESIÓN 4 · APARTADO 5.3:
+    // verifica el contraste del fondo normal con texto blanco.
+    @include estilos.comprobar-contraste(
+      map.get($datos, 'fondo'),
+      estilos.$white
+    );
+  }
+}

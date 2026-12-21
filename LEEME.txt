@@ -1,0 +1,12 @@
+EJEMPLO-SASS · ESTADO FINAL SESIÓN 4
+
+Abre index.html para ver las tres tarjetas.
+Consulta CAMBIOS_SESION_4.md para localizar las modificaciones por apartados.
+El proyecto parte del estado final de la sesión 3.
+Para recompilar en PowerShell:
+  npm.cmd install
+  .\node_modules\.bin\sass.cmd --watch scss/main.scss:css/style.css
+
+css/style.css está incluido como referencia visual. No se ha podido
+ejecutar la compilación Sass en este entorno; recompila en VS Code
+para comprobar el resultado con tu versión de Sass.

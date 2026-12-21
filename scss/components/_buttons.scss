@@ -1,0 +1,17 @@
+@use '../abstracts' as estilos;
+@use 'sass:map';
+
+// Una sola plantilla genera las tres clases realmente usadas en index.html.
+// La antigua clase .boton no se recupera: no aparece en el HTML.
+@each $nombre, $datos in estilos.$variantes-botones {
+  .boton-#{$nombre} {
+    @include estilos.estilo-boton(
+      map.get($datos, 'fondo'),
+      map.get($datos, 'hover')
+    );
+    @include estilos.focus-ring();
+    @include estilos.comprobar-contraste(map.get($datos, 'fondo'));
+    // También comprobamos el fondo hover, antes ignorado.
+    @include estilos.comprobar-contraste(map.get($datos, 'hover'));
+  }
+}

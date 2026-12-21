@@ -1,0 +1,65 @@
+@use 'sass:map';
+
+// CONFIGURACIÓN ÚNICA DE COLORES. No duplicamos $navy, $orange, etc.
+$paleta: (
+  'navy': #10243E,
+  'orange': #E8590C,
+  'green': #2FA84F,
+  'surface': #F4F6F8,
+  'white': #FFFFFF,
+  'text': #243247
+);
+
+// Valores fuente en px: la conversión a rem se realiza al utilizarlos.
+// ESCALA DE MEDIDAS: aquí se cambian los valores, nunca en los componentes.
+$rem-base: 16px; // Debe coincidir con el tamaño raíz del navegador.
+$space-xs: 4px;
+$space-sm: 12px;
+$space-md: 20px;
+$space-lg: 28px;
+$radius: 8px;
+$border-width: 2px;
+$focus-width: 3px;
+$focus-offset: 3px;
+$container-width: 1100px;
+$bp-desktop: 780px; // Los breakpoints se expresan en px.
+
+// Medidas semánticas: no todo tiene que usar el mismo espacio.
+$filter-gap: 10px;
+$filter-padding-y: 11px;
+$filter-padding-x: 16px;
+$filter-lift: 2px;
+$filter-active-ring: 2px;
+$filter-transition: 180ms;
+$filter-animation: 280ms;
+$filter-entry-offset: 8px;
+$explorer-title-gap: 6px;
+$explorer-controls-margin: 16px;
+$line-height-body: 1.5;
+$grid-mobile-columns: 1;
+$grid-desktop-columns: 3;
+
+// Cada variante conserva un fondo accesible para texto blanco.
+$variantes-botones: (
+  'naranja': ('fondo': #B8450A, 'hover': map.get($paleta, 'navy')),
+  'verde': ('fondo': #207A39, 'hover': map.get($paleta, 'navy')),
+  // Antes: hover #E8590C (contraste insuficiente con texto blanco).
+  'azul': ('fondo': map.get($paleta, 'navy'), 'hover': #B8450A)
+);
+
+// Conservamos el tema nocturno como mapa separado: tiene otra finalidad.
+$tema-nocturno: (
+  'navy': #EAF2FF,
+  'orange': #FFB074,
+  'green': #72D99A,
+  'surface': #101827,
+  'white': #1D2A3D,
+  'text': #E5EAF2
+);
+
+// La categoría comparte los fondos de los botones, sin repetir hexadecimales.
+$categorias-deportes: (
+  'equipo': ('color': map.get(map.get($variantes-botones, 'naranja'), 'fondo'), 'texto': map.get($paleta, 'white')),
+  'acuaticos': ('color': map.get(map.get($variantes-botones, 'verde'), 'fondo'), 'texto': map.get($paleta, 'white')),
+  'individuales': ('color': map.get(map.get($variantes-botones, 'azul'), 'fondo'), 'texto': map.get($paleta, 'white'))
+);

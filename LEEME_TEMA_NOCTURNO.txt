@@ -1,0 +1,7 @@
+SESION 4 ACTUALIZADA: selector de tema claro/nocturno.
+
+IMPORTANTE: el archivo css/style.css incluido procede de la version anterior y NO contiene todavia los estilos nuevos. No lo edites manualmente. Ejecuta Sass para regenerarlo:
+  npm.cmd install
+  .\node_modules\.bin\sass.cmd --watch scss/main.scss:css/style.css
+
+Abre index.html tras compilar. La guia DOCX explica el nuevo bloque 2B.

@@ -1,0 +1,12 @@
+@use '../abstracts' as estilos;
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: estilos.$space-md;
+
+  // SESIÓN 3 · APARTADO 2.2: antes @media (min-width: estilos.$bp-desktop).
+  @include estilos.respond-up {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

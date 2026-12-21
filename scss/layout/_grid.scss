@@ -1,0 +1,9 @@
+@use '../abstracts' as estilos;
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(estilos.$grid-mobile-columns, 1fr);
+  gap: estilos.rem(estilos.$space-md);
+  @include estilos.respond-up {
+    grid-template-columns: repeat(estilos.$grid-desktop-columns, 1fr);
+  }
+}

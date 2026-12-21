@@ -1,0 +1,59 @@
+@use '../abstracts' as estilos;
+@use 'sass:map';
+
+// SESIÓN 4 · BLOQUE 2C: nueva zona de filtros.
+.explorador {
+  margin-bottom: estilos.$space-md;
+  text-align: center;
+  h2 { color: var(--navy); margin-bottom: .35rem; }
+  p { line-height: 1.5; }
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  margin: 1rem 0;
+}
+
+.filtro {
+  cursor: pointer;
+  font: inherit;
+  font-weight: bold;
+  padding: .7rem 1rem;
+  border-radius: estilos.$radius;
+  border: 2px solid var(--orange);
+  background-color: var(--white);
+  color: var(--text);
+  transition: transform .18s ease, box-shadow .18s ease;
+  &:hover { transform: translateY(-2px); }
+  &:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  &[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--green); }
+}
+
+// Sass genera las tres variantes de categoría automáticamente.
+@each $nombre, $datos in estilos.$categorias-deportes {
+  .filtro-#{$nombre}[aria-pressed='true'] {
+    background-color: map.get($datos, 'color');
+    color: map.get($datos, 'texto');
+    border-color: map.get($datos, 'color');
+  }
+}
+
+.contador-resultados { font-weight: bold; color: var(--text); }
+
+// La propiedad hidden del HTML debe prevalecer sobre cualquier display.
+.tarjeta[hidden] { display: none; }
+
+.tarjeta {
+  animation: aparecer .28s ease both;
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta { animation: none; }
+  .filtro { transition: none; }
+}

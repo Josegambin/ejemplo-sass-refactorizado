@@ -1,0 +1,10 @@
+{
+  "name": "ejemplo-sass-refactorizado",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sass": "sass --style=expanded --no-source-map scss/main.scss css/style.css",
+    "watch": "sass --watch --style=expanded --no-source-map scss/main.scss:css/style.css"
+  },
+  "devDependencies": { "sass": "^1.93.0" }
+}

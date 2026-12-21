@@ -1,0 +1,43 @@
+@use '../abstracts' as estilos;
+@use 'sass:map';
+
+.explorador {
+  margin-bottom: estilos.rem(estilos.$space-md);
+  text-align: center;
+  h2 { color: var(--navy); margin-bottom: .35rem; }
+  p { line-height: 1.5; }
+}
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  margin: 1rem 0;
+}
+.filtro {
+  @include estilos.control-base;
+  padding: .7rem 1rem; // Medida específica del filtro: no se fuerza a un token.
+  transition: transform .18s ease, box-shadow .18s ease;
+  &:hover { transform: translateY(-2px); }
+  @include estilos.focus-ring(var(--green));
+  &[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--green); }
+}
+@each $nombre, $datos in estilos.$categorias-deportes {
+  .filtro-#{$nombre}[aria-pressed='true'] {
+    background-color: map.get($datos, 'color');
+    color: map.get($datos, 'texto');
+    border-color: map.get($datos, 'color');
+    @include estilos.comprobar-contraste(map.get($datos, 'color'), map.get($datos, 'texto'));
+  }
+}
+.contador-resultados { font-weight: bold; color: var(--text); }
+.tarjeta[hidden] { display: none; }
+.tarjeta { animation: aparecer .28s ease both; }
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta { animation: none; }
+  .filtro { transition: none; }
+}

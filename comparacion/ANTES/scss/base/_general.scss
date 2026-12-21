@@ -1,0 +1,39 @@
+@use '../abstracts' as estilos;
+
+// SESIÓN 4 · APARTADO 2.1: las seis variables CSS
+// se generan automáticamente desde el mapa $paleta.
+:root {
+  @each $nombre, $valor in estilos.$paleta {
+    --#{$nombre}: #{$valor};
+  }
+}
+
+// Resto de estilos generales: conservados de las sesiones anteriores.
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.contenedor {
+  max-width: estilos.rem(1100px);
+  margin: 0 auto;
+  padding: estilos.$space-md;
+}
+
+h1 {
+  color: var(--navy);
+  text-align: center;
+}
+
+// SESIÓN 4 · BLOQUE 2B: CSS custom properties para el modo nocturno.
+body.tema-nocturno {
+  @each $nombre, $valor in estilos.$tema-nocturno {
+    --#{$nombre}: #{$valor};
+  }
+}

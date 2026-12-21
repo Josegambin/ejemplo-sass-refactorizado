@@ -1,0 +1,54 @@
+@use 'variables' as v;
+@use 'functions' as funciones; // SESIÓN 4 · APARTADO 5.2
+@use 'sass:math'; // SESIÓN 4 · APARTADO 5.2
+
+// SESIÓN 3 · APARTADOS 1.2 Y 1.3
+// Segundo parámetro con valor por defecto: hover navy salvo que se indique otro.
+@mixin estilo-boton($color, $color-hover: #10243E) {
+  display: inline-block;
+  background-color: $color;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+
+  &:hover {
+    background-color: $color-hover;
+  }
+}
+
+// SESIÓN 3 · APARTADO 2.1
+// @content inserta aquí las reglas aportadas desde el @include.
+@mixin respond-up($bp: v.$bp-desktop) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+// SESIÓN 3 · APARTADO 5.1
+@mixin focus-ring($color: #E8590C, $width: 3px) {
+  &:focus-visible {
+    outline: $width solid $color;
+    outline-offset: 3px;
+  }
+}
+
+// SESIÓN 3 · APARTADO 6 (EJERCICIO INDIVIDUAL)
+@mixin card-surface($bg: var(--white), $radius: 0.5rem) {
+  background-color: $bg;
+  border-radius: $radius;
+  padding: 1.25rem;
+}
+
+
+// SESIÓN 4 · APARTADO 5.2: comprobación de contraste AA
+// para texto normal. @warn informa sin detener la compilación.
+@mixin comprobar-contraste($fondo, $texto: #FFFFFF) {
+  $ratio: funciones.contraste($fondo, $texto);
+
+  @if $ratio < 4.5 {
+    @warn 'Contraste insuficiente: '
+      + math.div(math.round($ratio * 100), 100)
+      + ':1 para fondo #{$fondo} y texto #{$texto}';
+  }
+}

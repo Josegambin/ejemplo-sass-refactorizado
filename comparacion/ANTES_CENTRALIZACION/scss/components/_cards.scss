@@ -1,0 +1,20 @@
+@use '../abstracts' as estilos;
+
+.tarjeta {
+  // SESIÓN 3 · APARTADO 6: antes tres propiedades declaradas directamente.
+  @include estilos.card-surface();
+  border: 2px solid var(--orange);
+  text-align: center;
+
+  h2 {
+    color: var(--navy);
+  }
+
+  p {
+    line-height: 1.5;
+  }
+
+  &:hover {
+    border-color: var(--green);
+  }
+}

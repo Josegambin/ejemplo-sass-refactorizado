@@ -1,0 +1,12 @@
+@use '../abstracts' as estilos;
+.controles-tema {
+  display: flex;
+  justify-content: center;
+  margin-bottom: estilos.rem(estilos.$space-md);
+}
+.selector-tema {
+  @include estilos.control-base;
+  padding: estilos.rem(estilos.$space-sm) estilos.rem(estilos.$space-md);
+  &:hover { border-color: var(--green); }
+  @include estilos.focus-ring();
+}

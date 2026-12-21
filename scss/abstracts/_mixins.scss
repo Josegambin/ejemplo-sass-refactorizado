@@ -1,0 +1,57 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as v;
+@use 'functions' as funciones;
+
+// Los colores se consultan en la paleta y las medidas se convierten a rem.
+@mixin estilo-boton($color, $color-hover: map.get(v.$paleta, 'navy')) {
+  display: inline-block;
+  background-color: $color;
+  color: map.get(v.$paleta, 'white');
+  padding: funciones.rem(v.$space-sm) funciones.rem(v.$space-md);
+  border-radius: funciones.rem(v.$radius);
+  text-decoration: none;
+
+  &:hover { background-color: $color-hover; }
+}
+
+@mixin respond-up($bp: v.$bp-desktop) {
+  @media (min-width: $bp) { @content; }
+}
+
+// Usamos var(--orange) para que el foco responda también al tema nocturno.
+@mixin focus-ring($color: var(--orange), $width: v.$focus-width) {
+  &:focus-visible {
+    outline: $width solid $color;
+    outline-offset: funciones.rem(v.$focus-offset);
+  }
+}
+
+// Se conserva el parámetro opcional $radius para permitir personalizaciones.
+@mixin card-surface($bg: var(--white), $radius: v.$radius) {
+  background-color: $bg;
+  border-radius: funciones.rem($radius);
+  padding: funciones.rem(v.$space-md);
+}
+
+// Propiedades comunes de dos controles reales: filtros y selector de tema.
+// No metemos aquí diferencias como padding, hover o estados activos.
+@mixin control-base {
+  cursor: pointer;
+  font: inherit;
+  font-weight: bold;
+  border: v.$border-width solid var(--orange);
+  border-radius: funciones.rem(v.$radius);
+  background-color: var(--white);
+  color: var(--text);
+}
+
+// Esta comprobación avisa al compilar, pero no crea propiedades CSS.
+@mixin comprobar-contraste($fondo, $texto: map.get(v.$paleta, 'white')) {
+  $ratio: funciones.contraste($fondo, $texto);
+  @if $ratio < 4.5 {
+    @warn 'Contraste insuficiente: '
+      + math.div(math.round($ratio * 100), 100)
+      + ':1 para fondo #{$fondo} y texto #{$texto}';
+  }
+}

@@ -1,0 +1,28 @@
+@use '../abstracts' as estilos;
+
+// Las propiedades CSS cambian en tiempo de ejecución; el mapa Sass no.
+:root {
+  @each $nombre, $valor in estilos.$paleta {
+    --#{$nombre}: #{$valor};
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--surface);
+  color: var(--text);
+}
+.contenedor {
+  max-width: estilos.rem(estilos.$container-width);
+  margin: 0 auto;
+  padding: estilos.rem(estilos.$space-md);
+}
+h1 { color: var(--navy); text-align: center; }
+
+body.tema-nocturno {
+  @each $nombre, $valor in estilos.$tema-nocturno {
+    --#{$nombre}: #{$valor};
+  }
+}

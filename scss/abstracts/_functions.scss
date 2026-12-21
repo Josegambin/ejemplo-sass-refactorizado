@@ -1,0 +1,38 @@
+@use 'sass:math';
+@use 'variables' as v;
+@use 'sass:color'; // SESIÓN 4 · APARTADOS 4.3 y 5.1
+
+// SESIÓN 3 · APARTADO 3.1: función existente, se conserva.
+@function rem($px, $base: v.$rem-base) {
+  @return math.div($px, $base) * 1rem;
+}
+
+// SESIÓN 4 · APARTADO 5.1: canal RGB -> luminancia lineal.
+@function canal-lineal($canal) {
+  $s: math.div($canal, 255);
+
+  @if $s <= 0.04045 {
+    @return math.div($s, 12.92);
+  }
+
+  @return math.pow(math.div($s + 0.055, 1.055), 2.4);
+}
+
+// SESIÓN 4 · APARTADO 5.1: luminancia relativa sRGB.
+@function luminancia($color) {
+  $r: canal-lineal(color.channel($color, 'red', $space: rgb));
+  $g: canal-lineal(color.channel($color, 'green', $space: rgb));
+  $b: canal-lineal(color.channel($color, 'blue', $space: rgb));
+
+  @return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+}
+
+// SESIÓN 4 · APARTADO 5.1: contraste entre dos colores.
+@function contraste($a, $b) {
+  $la: luminancia($a);
+  $lb: luminancia($b);
+  $mayor: math.max($la, $lb);
+  $menor: math.min($la, $lb);
+
+  @return math.div($mayor + 0.05, $menor + 0.05);
+}

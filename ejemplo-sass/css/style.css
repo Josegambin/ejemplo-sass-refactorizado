@@ -1,0 +1,97 @@
+:root {
+  --navy: #10243E;
+  --orange: #E8590C;
+  --green: #2FA84F;
+  --surface: #F4F6F8;
+  --white: #FFFFFF;
+  --text: #243247;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+h1 {
+  color: var(--navy);
+  text-align: center;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 780px) {
+  .tarjetas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tarjeta {
+  background-color: var(--white);
+  border: 2px solid var(--orange);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  text-align: center;
+}
+.tarjeta h2 {
+  color: var(--navy);
+}
+.tarjeta p {
+  line-height: 1.5;
+}
+.tarjeta:hover {
+  border-color: var(--green);
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--orange);
+  color: var(--white);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+.btn:hover {
+  background-color: var(--navy);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.btn--naranja {
+  background-color: #E8590C;
+  color: var(--white);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+}
+
+.btn--verde {
+  background-color: #2FA84F;
+  color: var(--white);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+}
+
+.btn--azul {
+  background-color: #10243E;
+  color: var(--white);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+}
+
+/*# sourceMappingURL=style.css.map */

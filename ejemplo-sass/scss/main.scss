@@ -1,0 +1,113 @@
+// 1. VARIABLES SASS: configuración de diseño
+$navy: #10243E;
+$orange: #E8590C;
+$green: #2FA84F;
+$surface: #F4F6F8;
+$white: #FFFFFF;
+$text: #243247;
+$radius: 0.5rem;
+$space-md: 1.25rem;
+$bp-desktop: 780px;
+
+// 2. VARIABLES CSS GENERADAS DESDE SASS
+:root {
+    --navy: #{$navy};
+    --orange: #{$orange};
+    --green: #{$green};
+    --surface: #{$surface};
+    --white: #{$white};
+    --text: #{$text};
+}
+
+// 3. ESTILOS GENERALES
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: $space-md;
+}
+
+h1 {
+    color: var(--navy);
+    text-align: center;
+}
+
+// 4. DISTRIBUCIÓN DE LAS TARJETAS
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-md;
+
+    @media (min-width: $bp-desktop) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+// 5. TARJETAS Y ANIDAMIENTO
+.tarjeta {
+    background-color: var(--white);
+    border: 2px solid var(--orange);
+    border-radius: $radius;
+    padding: $space-md;
+    text-align: center;
+
+    h2 {
+        color: var(--navy);
+    }
+
+    p {
+        line-height: 1.5;
+    }
+
+    &:hover {
+        border-color: var(--green);
+    }
+}
+
+// 6. BOTONES (la clase del HTML es .btn)
+.btn {
+    display: inline-block;
+    background-color: var(--orange);
+    color: var(--white);
+    padding: 0.75rem $space-md;
+    border-radius: $radius;
+    text-decoration: none;
+
+    &:hover {
+        background-color: var(--navy);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--navy);
+        outline-offset: 3px;
+    }
+}
+
+@mixin boton-color($color) {
+    background-color: $color;
+    color: var(--white);
+    padding: 0.75rem $space-md;
+    border-radius: $radius;
+}
+
+.btn--naranja {
+    @include boton-color($orange);
+}
+
+.btn--verde {
+    @include boton-color($green);
+}
+
+.btn--azul {
+    @include boton-color($navy);
+}
