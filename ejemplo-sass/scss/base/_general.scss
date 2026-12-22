@@ -1,0 +1,34 @@
+@use '../abstracts' as estilos;
+
+// 2. VARIABLES CSS GENERADAS DESDE SASS
+:root {
+    --navy: #{estilos.$navy};
+    --orange: #{estilos.$orange};
+    --green: #{estilos.$green};
+    --surface: #{estilos.$surface};
+    --white: #{estilos.$white};
+    --text: #{estilos.$text};
+}
+
+// 3. ESTILOS GENERALES
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: estilos.$space-md;
+}
+
+h1 {
+    color: var(--navy);
+    text-align: center;
+}

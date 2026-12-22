@@ -1,0 +1,12 @@
+@use '../abstracts' as estilos;
+
+// 4. DISTRIBUCIÓN DE LAS TARJETAS
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: estilos.$space-md;
+
+    @media (min-width: estilos.$bp-desktop) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
