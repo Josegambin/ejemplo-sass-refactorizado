@@ -2,10 +2,8 @@
 
 // 5. TARJETAS Y ANIDAMIENTO
 .tarjeta {
-    background-color: var(--white);
+    @include estilos.card-surface();
     border: 2px solid var(--orange);
-    border-radius: estilos.$radius;
-    padding: estilos.$space-md;
     text-align: center;
 
     h2 {

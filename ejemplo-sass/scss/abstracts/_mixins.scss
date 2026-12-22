@@ -1,4 +1,6 @@
-@mixin estilo-boton($color) {
+@use 'variables' as v;
+
+@mixin estilo-boton($color, $color-hover: #10243E) {
     display: inline-block;
     background-color: $color;
     color: white;
@@ -7,6 +9,25 @@
     text-decoration: none;
 
     &:hover {
-        background-color: var(--navy);
+        background-color: $color-hover;
     }
+}
+
+@mixin respond-up($bp: v.$bp-desktop) {
+    @media (min-width: $bp) {
+        @content;
+    }
+}
+
+@mixin focus-ring($color: #E8590C, $width: 3px) {
+    &:focus-visible {
+        outline: $width solid $color;
+        outline-offset: 3px;
+    }
+}
+
+@mixin card-surface($bg: var(--white), $radius: 0.5rem) {
+    background-color: $bg;
+    border-radius: $radius;
+    padding: 1.25rem;
 }

@@ -1,37 +1,31 @@
- @use '../abstracts' as estilos;
+@use '../abstracts' as estilos;
 
- // 6. BOTONES (la clase del HTML es .btn)
- .btn {
-     display: inline-block;
-     background-color: var(--orange);
-     color: var(--white);
-     padding: 0.75rem estilos.$space-md;
-     border-radius: estilos.$radius;
-     text-decoration: none;
+// 6. BOTONES (la clase del HTML es .btn)
+.btn {
+    display: inline-block;
+    background-color: var(--orange);
+    color: var(--white);
+    padding: 0.75rem estilos.$space-md;
+    border-radius: estilos.$radius;
+    text-decoration: none;
 
-     &:hover {
-         background-color: var(--navy);
-     }
+    &:hover {
+        background-color: var(--navy);
+    }
 
-     &:focus-visible {
-         outline: 3px solid var(--navy);
-         outline-offset: 3px;
-     }
- }
+    @include estilos.focus-ring(estilos.$navy);
+}
 
 
- .btn--naranja {
-     @include estilos.estilo-boton(estilos.$orange);
- }
+.btn--naranja {
+    @include estilos.estilo-boton(estilos.$orange);
+}
 
- .btn--verde {
-     @include estilos.estilo-boton(estilos.$green);
- }
+.btn--verde {
+    @include estilos.estilo-boton(estilos.$green);
+}
 
- .boton-azul {
-     @include estilos.estilo-boton(estilos.$navy);
-
-     &:hover {
-         background-color: var(--orange);
-     }
- }
+.boton-azul {
+    @include estilos.estilo-boton(estilos.$navy, estilos.$orange);
+    @include estilos.focus-ring();
+}
