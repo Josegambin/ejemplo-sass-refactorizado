@@ -1,3 +1,5 @@
+@use 'sass:map';
+
 $navy: #10243E;
 $orange: #E8590C;
 $green: #2FA84F;
@@ -7,3 +9,28 @@ $text: #243247;
 $radius: 0.5rem;
 $space-md: 1.25rem;
 $bp-desktop: 780px;
+
+// SESIÓN 4 · BLOQUE 1 · Paleta del proyecto 
+$paleta: (
+    'navy': $navy,
+    'orange': $orange,
+    'green': $green,
+    'surface': $surface,
+    'white': $white,
+    'text': $text
+);
+
+$tema-nocturno: (
+    'navy': #EAF2FF,
+    'orange': #FFB074,
+    'green': #72D99A,
+    'surface': #101827,
+    'white': #1D2A3D,
+    'text': #E5EAF2
+);
+// SESIÓN 4 · BLOQUE 1 · Variantes reales
+$variantes-botones: (
+    'naranja': ('fondo': $orange, 'hover': $navy),
+    'verde': ('fondo': $green, 'hover': $navy),
+    'azul': ('fondo': $navy, 'hover': $orange)
+);

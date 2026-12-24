@@ -1,4 +1,6 @@
 @use 'variables' as v;
+@use "functions" as funciones;
+@use "sass:math";
 
 @mixin estilo-boton($color, $color-hover: #10243E) {
     display: inline-block;
@@ -30,4 +32,12 @@
     background-color: $bg;
     border-radius: $radius;
     padding: 1.25rem;
+}
+
+@mixin comprobar-contraste($fondo, $texto: #FFFFFF) {
+    $ratio: funciones.contraste($fondo, $texto);
+
+    @if $ratio < 4.5 {
+        @warn 'Contraste insuficiente: '+(math.div(math.round($ratio * 100), 100))+':1 para fondo #{$fondo} y texto #{$texto}';
+    }
 }

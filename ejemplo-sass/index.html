@@ -6,30 +6,63 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Actividades deportivas</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
 </head>
 
 <body>
     <main class="contenedor">
+        <div class="controles-tema">
+            <button type="button" id="cambiar-tema" class="selector-tema" aria-pressed="false">
+                Activar modo nocturno
+            </button>
+        </div>
+
+        <section class="explorador" aria-labelledby="titulo-explorador">
+            <h2 id="titulo-explorador">Explora nuestros deportes</h2>
+            <p>Elige una categoría y descubre qué actividades encajan contigo. </p>
+            <div class="filtros" role="group" aria-label="Filtrar deportes por categoría">
+                <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+                <button type="button" class="filtro filtro-equipo" data-filtro="equipo"
+                    aria-pressed="false">Equipo</button>
+                <button type="button" class="filtro filtro-acuaticos" data-filtro="acuaticos"
+                    aria-pressed="false">Acuáticos</button>
+                <button type="button" class="filtro filtro-individuales" data-filtro="individuales"
+                    aria-pressed="false">Individuales</button>
+            </div>
+            <p id="contador-resultados" class="contador-resultados" role="status" aria-live="polite">3 de 3
+                deportes</p>
+        </section>
         <h1>Actividades deportivas</h1>
         <p>Elige una actividad para conocerla mejor.</p>
         <section class="tarjetas" aria-label="Actividades">
-            <article class="tarjeta">
+            <article class="tarjeta" data-categoria="equipo">
                 <h2>Baloncesto</h2>
                 <p>Entrenamientos los lunes.</p>
                 <a class="btn btn--naranja" href="#baloncesto">Ver actividad</a>
             </article>
-            <article class="tarjeta">
+            <article class="tarjeta" data-categoria="acuaticos">
                 <h2>Natación</h2>
                 <p>Clases para todos los niveles.</p>
                 <a class="btn btn--verde" href="#natacion">Ver actividad</a>
             </article>
-            <article class="tarjeta">
+            <article class="tarjeta" data-categoria="individuales">
                 <h2>Atletismo</h2>
                 <p>Mejora tu resistencia.</p>
                 <a class="btn btn--azul" href="#atletismo">Ver actividad</a>
             </article>
         </section>
     </main>
+    <script>
+        const botonTema = document.querySelector('#cambiar-tema');
+        botonTema.addEventListener('click', () => {
+            const modoNocturno = document.body.classList.toggle('tema-nocturno');
+            botonTema.textContent = modoNocturno
+                ? 'Activar modo claro'
+                : 'Activar modo nocturno';
+            botonTema.setAttribute('aria-pressed', String(modoNocturno));
+        });
+    </script>
+
 </body>
 
 </html>

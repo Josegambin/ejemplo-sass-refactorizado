@@ -1,16 +1,11 @@
 @use '../abstracts' as estilos;
 
-// 2. VARIABLES CSS GENERADAS DESDE SASS
 :root {
-    --navy: #{estilos.$navy};
-    --orange: #{estilos.$orange};
-    --green: #{estilos.$green};
-    --surface: #{estilos.$surface};
-    --white: #{estilos.$white};
-    --text: #{estilos.$text};
+    @each $nombre, $valor in estilos.$paleta {
+        --#{$nombre}: #{$valor};
+    }
 }
 
-// 3. ESTILOS GENERALES
 * {
     box-sizing: border-box;
 }

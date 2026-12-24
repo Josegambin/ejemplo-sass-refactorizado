@@ -1,4 +1,5 @@
 @use '../abstracts' as estilos;
+@use 'sass:map';
 
 // 6. BOTONES (la clase del HTML es .btn)
 .btn {
@@ -17,12 +18,14 @@
 }
 
 
-.btn--naranja {
+.boton-naranja {
     @include estilos.estilo-boton(estilos.$orange);
+    @include estilos.focus-ring();
 }
 
-.btn--verde {
+.boton-verde {
     @include estilos.estilo-boton(estilos.$green);
+    @include estilos.focus-ring();
 }
 
 .boton-azul {
