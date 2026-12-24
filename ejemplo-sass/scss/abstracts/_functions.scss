@@ -1,5 +1,5 @@
-@use 'sass:math';
-@use 'sass:color';
+@use "sass:math";
+@use "sass:color";
 
 @function rem($px, $base: 16px) {
   @return math.div($px, $base) * 1rem;
@@ -18,10 +18,11 @@
 
 // Luminancia relativa del color RGB.
 @function luminancia($color) {
-  $r: canal-lineal(color.channel($color, 'red', $space: rgb));
-  $g: canal-lineal(color.channel($color, 'green', $space: rgb));
-  $b: canal-lineal(color.channel($color, 'blue', $space: rgb));
-  @return 0.2126 * $r +0.7152 * $g +0.0722 * $b;
+  $r: canal-lineal(color.channel($color, "red", $space: rgb));
+  $g: canal-lineal(color.channel($color, "green", $space: rgb));
+  $b: canal-lineal(color.channel($color, "blue", $space: rgb));
+  @return (0.2126 * $r)+(0.7152 * $g)+(0.0722 * $b);
+
 }
 
 // Relación de contraste: siempre >= 1.

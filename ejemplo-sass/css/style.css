@@ -1,7 +1,7 @@
 :root {
   --navy: #10243E;
-  --orange: #E8590C;
-  --green: #2FA84F;
+  --orange: #C94A06;
+  --green: #1F7A38;
   --surface: #F4F6F8;
   --white: #FFFFFF;
   --text: #243247;
@@ -84,7 +84,7 @@ body.tema-nocturno {
 
 .boton-naranja {
   display: inline-block;
-  background-color: #B8450A;
+  background-color: #C94A06;
   color: white;
   padding: 12px 20px;
   border-radius: 8px;
@@ -100,7 +100,7 @@ body.tema-nocturno {
 
 .boton-verde {
   display: inline-block;
-  background-color: #207A39;
+  background-color: #1F7A38;
   color: white;
   padding: 12px 20px;
   border-radius: 8px;
@@ -123,7 +123,7 @@ body.tema-nocturno {
   text-decoration: none;
 }
 .boton-azul:hover {
-  background-color: #E8590C;
+  background-color: #C94A06;
 }
 .boton-azul:focus-visible {
   outline: 3px solid #E8590C;
