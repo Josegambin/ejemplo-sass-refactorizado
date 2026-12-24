@@ -1,43 +1,43 @@
+@use 'sass:math';
 @use 'variables' as v;
-@use "functions" as funciones;
-@use "sass:math";
+@use 'functions' as funciones;
 
 @mixin estilo-boton($color, $color-hover: #10243E) {
-    display: inline-block;
-    background-color: $color;
-    color: white;
-    padding: 12px 20px;
-    border-radius: 8px;
-    text-decoration: none;
+  display: inline-block;
+  background-color: $color;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
 
-    &:hover {
-        background-color: $color-hover;
-    }
+  &:hover {
+    background-color: $color-hover;
+  }
 }
 
 @mixin respond-up($bp: v.$bp-desktop) {
-    @media (min-width: $bp) {
-        @content;
-    }
+  @media (min-width: $bp) {
+    @content;
+  }
 }
 
 @mixin focus-ring($color: #E8590C, $width: 3px) {
-    &:focus-visible {
-        outline: $width solid $color;
-        outline-offset: 3px;
-    }
+  &:focus-visible {
+    outline: $width solid $color;
+    outline-offset: 3px;
+  }
 }
 
 @mixin card-surface($bg: var(--white), $radius: 0.5rem) {
-    background-color: $bg;
-    border-radius: $radius;
-    padding: 1.25rem;
+  background-color: $bg;
+  border-radius: $radius;
+  padding: 1.25rem;
 }
 
 @mixin comprobar-contraste($fondo, $texto: #FFFFFF) {
-    $ratio: funciones.contraste($fondo, $texto);
+  $ratio: funciones.contraste($fondo, $texto);
 
-    @if $ratio < 4.5 {
-        @warn 'Contraste insuficiente: '+(math.div(math.round($ratio * 100), 100))+':1 para fondo #{$fondo} y texto #{$texto}';
-    }
+  @if $ratio < 4.5 {
+    @warn 'Contraste insuficiente: '+(math.div(math.round($ratio * 100), 100))+':1 para fondo #{$fondo} y texto #{$texto}';
+  }
 }

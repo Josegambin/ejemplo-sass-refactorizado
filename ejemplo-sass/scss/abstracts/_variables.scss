@@ -12,25 +12,31 @@ $bp-desktop: 780px;
 
 // SESIÓN 4 · BLOQUE 1 · Paleta del proyecto 
 $paleta: (
-    'navy': $navy,
-    'orange': $orange,
-    'green': $green,
-    'surface': $surface,
-    'white': $white,
-    'text': $text
+  'navy': $navy,
+  'orange': $orange,
+  'green': $green,
+  'surface': $surface,
+  'white': $white,
+  'text': $text
 );
 
 $tema-nocturno: (
-    'navy': #EAF2FF,
-    'orange': #FFB074,
-    'green': #72D99A,
-    'surface': #101827,
-    'white': #1D2A3D,
-    'text': #E5EAF2
+  'navy': #EAF2FF,
+  'orange': #FFB074,
+  'green': #72D99A,
+  'surface': #101827,
+  'white': #1D2A3D,
+  'text': #E5EAF2
 );
 // SESIÓN 4 · BLOQUE 1 · Variantes reales
 $variantes-botones: (
-    'naranja': ('fondo': $orange, 'hover': $navy),
-    'verde': ('fondo': $green, 'hover': $navy),
-    'azul': ('fondo': $navy, 'hover': $orange)
+  'naranja': ('fondo': $orange, 'hover': $navy),
+  'verde': ('fondo': $green, 'hover': $navy),
+  'azul': ('fondo': $navy, 'hover': $orange)
+);
+
+$categorias-deportes: (
+  'equipo': ('color': #B8450A, 'texto': #FFFFFF),
+  'acuaticos': ('color': #207A39, 'texto': #FFFFFF),
+  'individuales': ('color': #10243E, 'texto': #FFFFFF)
 );

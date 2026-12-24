@@ -2,33 +2,27 @@
 @use 'sass:map';
 
 // 6. BOTONES (la clase del HTML es .btn)
-.btn {
-    display: inline-block;
-    background-color: var(--orange);
-    color: var(--white);
-    padding: 0.75rem estilos.$space-md;
-    border-radius: estilos.$radius;
-    text-decoration: none;
+.boton {
+  display: inline-block;
+  background-color: var(--orange);
+  color: var(--white);
+  padding: 0.75rem estilos.$space-md;
+  border-radius: estilos.$radius;
+  text-decoration: none;
 
-    &:hover {
-        background-color: var(--navy);
-    }
+  &:hover {
+    background-color: var(--navy);
+  }
 
-    @include estilos.focus-ring(estilos.$navy);
+  @include estilos.focus-ring(estilos.$navy);
 }
 
-
-.boton-naranja {
-    @include estilos.estilo-boton(estilos.$orange);
+@each $nombre, $datos in estilos.$variantes-botones {
+  .boton-#{$nombre} {
+    @include estilos.estilo-boton(map.get($datos, 'fondo'),
+      map.get($datos, 'hover'));
     @include estilos.focus-ring();
-}
-
-.boton-verde {
-    @include estilos.estilo-boton(estilos.$green);
-    @include estilos.focus-ring();
-}
-
-.boton-azul {
-    @include estilos.estilo-boton(estilos.$navy, estilos.$orange);
-    @include estilos.focus-ring();
+    @include estilos.comprobar-contraste(map.get($datos, 'fondo'),
+      estilos.$white );
+  }
 }

@@ -1,22 +1,19 @@
 @use '../abstracts' as estilos;
 
-// 5. TARJETAS Y ANIDAMIENTO
 .tarjeta {
-    background-color: var(--white);
-    border: 2px solid var(--orange);
-    border-radius: estilos.$radius;
-    padding: estilos.$space-md;
-    text-align: center;
+  @include estilos.card-surface();
+  border: 2px solid var(--orange);
+  text-align: center;
 
-    h2 {
-        color: var(--navy);
-    }
+  h2 {
+    color: var(--navy);
+  }
 
-    p {
-        line-height: 1.5;
-    }
+  p {
+    line-height: 1.5;
+  }
 
-    &:hover {
-        border-color: var(--green);
-    }
+  &:hover {
+    border-color: var(--green);
+  }
 }

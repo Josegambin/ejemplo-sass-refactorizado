@@ -2,55 +2,86 @@
 @use 'sass:map';
 
 .explorador {
-    margin-bottom: estilos.$space-md;
-    text-align: center;
+  margin-bottom: estilos.$space-md;
+  text-align: center;
 
-    h2 {
-        color: var(--navy);
-    }
+  h2 {
+    color: var(--navy);
+  }
 }
 
 .filtros {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .6rem;
-    margin: 1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  margin: 1rem 0;
 }
 
 .filtro {
-    cursor: pointer;
-    padding: .7rem 1rem;
-    border: 2px solid var(--orange);
-    border-radius: estilos.$radius;
-    background-color: var(--white);
-    color: var(--text);
-    font: inherit;
-    font-weight: bold;
+  cursor: pointer;
+  padding: .7rem 1rem;
+  border: 2px solid var(--orange);
+  border-radius: estilos.$radius;
+  background-color: var(--white);
+  color: var(--text);
+  font: inherit;
+  font-weight: bold;
+  transition: transform 180ms ease, box-shadow 180ms ease;
 
-    &:focus-visible {
-        outline: 3px solid var(--green);
-        outline-offset: 3px;
-    }
+  &:hover {
+    transform: translateY(-2px);
+  }
 
-    &[aria-pressed='true'] {
-        box-shadow: 0 0 0 2px var(--green);
-    }
+  &:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 3px;
+  }
+
+  &[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px var(--green);
+  }
 }
 
 @each $nombre, $datos in estilos.$categorias-deportes {
-    .filtro-#{$nombre}[aria-pressed='true'] {
-        background-color: map.get($datos, 'color');
-        color: map.get($datos, 'texto');
-        border-color: map.get($datos, 'color');
-    }
+  .filtro-#{$nombre}[aria-pressed='true'] {
+    background-color: map.get($datos, 'color');
+    color: map.get($datos, 'texto');
+    border-color: map.get($datos, 'color');
+  }
 }
 
 .contador-resultados {
-    font-weight: bold;
-    color: var(--text);
+  font-weight: bold;
+  color: var(--text);
 }
 
 .tarjeta[hidden] {
-    display: none;
+  display: none;
+}
+
+.tarjeta {
+  animation: aparecer .28s ease both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta {
+    animation: none;
+  }
+
+  .filtro {
+    transition: none;
+  }
 }

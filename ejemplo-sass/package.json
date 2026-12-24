@@ -1,0 +1,8 @@
+{
+  "name": "ejemplo-sass",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "sass": "^1.93.0"
+  }
+}

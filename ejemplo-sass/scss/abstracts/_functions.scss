@@ -1,34 +1,34 @@
-@use "sass:math";
-@use "sass:color";
+@use 'sass:math';
+@use 'sass:color';
 
 @function rem($px, $base: 16px) {
-    @return math.div($px, $base) * 1rem;
+  @return math.div($px, $base) * 1rem;
 }
 
 // Convierte un canal RGB de 0 a 255 a luminancia lineal.
 @function canal-lineal($canal) {
-    $s: math.div($canal, 255);
+  $s: math.div($canal, 255);
 
-    @if $s <=0.04045 {
-        @return math.div($s, 12.92);
-    }
+  @if $s <=0.04045 {
+    @return math.div($s, 12.92);
+  }
 
-    @return math.pow(math.div($s + 0.055, 1.055), 2.4);
+  @return math.pow(math.div($s + 0.055, 1.055), 2.4);
 }
 
 // Luminancia relativa del color RGB.
 @function luminancia($color) {
-    $r: canal-lineal(color.channel($color, "red", $space: rgb));
-    $g: canal-lineal(color.channel($color, "green", $space: rgb));
-    $b: canal-lineal(color.channel($color, "blue", $space: rgb));
-    @return 0.2126 * ($r + 0.7152) * ($g + 0.0722 * $b);
+  $r: canal-lineal(color.channel($color, 'red', $space: rgb));
+  $g: canal-lineal(color.channel($color, 'green', $space: rgb));
+  $b: canal-lineal(color.channel($color, 'blue', $space: rgb));
+  @return 0.2126 * $r +0.7152 * $g +0.0722 * $b;
 }
 
 // Relación de contraste: siempre >= 1.
 @function contraste($a, $b) {
-    $la: luminancia($a);
-    $lb: luminancia($b);
-    $mayor: math.max($la, $lb);
-    $menor: math.min($la, $lb);
-    @return math.div($mayor + 0.05, $menor + 0.05);
+  $la: luminancia($a);
+  $lb: luminancia($b);
+  $mayor: math.max($la, $lb);
+  $menor: math.min($la, $lb);
+  @return math.div($mayor + 0.05, $menor + 0.05);
 }
